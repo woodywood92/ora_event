@@ -11,6 +11,7 @@ import { StatsParallax } from '../components/StatsShowcase';
 import BackToTop from '../components/BackToTop';
 import '../ressources/MetroLine.css';
 import Separator from "../components/Separator";
+import IsoPlan from "../components/IsoPlan";
 import {
 	ArrowRight,
 	Building2,
@@ -59,6 +60,7 @@ export default function Accueil() {
 			<StatsParallax t={t} />
 			<NosLieux t={t} />
 			<Accompagnement t={t} />
+			<IsoPlan />
 			<Services t={t} />
 			<RSE t={t} />
 			<Separator />
