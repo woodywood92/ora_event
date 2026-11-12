@@ -94,10 +94,6 @@ export const dict = {
 			},
 		],
 		heroCta: 'Découvrir le lieu',
-		intro: {
-			p1: 'Ora Events conçoit et exploite des espaces dédiés aux événements corporate, alliant exigence opérationnelle, élégance et fiabilité.',
-			p2: "De la première prise de contact jusqu'au jour J, un interlocuteur unique vous accompagne dans l'organisation de votre événement.",
-		},
 		presentation: {
 			title: "Votre événement, dans un lieu qui s'adapte à vos envies",
 			paragraphs: [
@@ -116,12 +112,10 @@ export const dict = {
 		lieuxIntroTitle: 'Deux espaces, une infinité de possibilités',
 		lieuxIntro:
 			'Au Carré Vaugirard, deux espaces complémentaires permettent d’imaginer des événements sur mesure, depuis la réunion confidentielle de 10 personnes jusqu’au rendez-vous professionnel réunissant 400 personnes.',
-		lieuxDetail: 'En savoir plus',
 		lieuxTitle: 'Nos lieux',
 		lieuxAddress: '255 rue de Vaugirard · 75015 Paris',
 		lieuxNote:
 			'Deux espaces à la même adresse, chacun pensé pour accueillir vos événements en toute intimité.',
-
 		lieux: [
 			{
 				nom: 'La Colline',
@@ -134,12 +128,6 @@ export const dict = {
 				desc: 'Un espace flexible, adapté aux formats hybrides, digitaux et en comité restreint.',
 			},
 		],
-		rseTtile: 'Nos engagements RSE',
-		rseIntro:
-			'Au Carré Vaugirard, nous sommes convaincus qu’un événement peut être à la fois élégant, convivial et responsable.',
-		rseIntro2:
-			'Notre démarche RSE est évaluée par l’organisme FairScore au niveau A-. Une reconnaissance qui reflète les engagements que nous faisons vivre au quotidien, dans le choix de nos partenaires, la gestion de nos ressources et notre façon de concevoir chaque événement.',
-		rseDetail: 'Découvrir nos engagements',
 		galerie: {
 			eyebrow: 'Galerie',
 			title: 'Nos espaces en images',
@@ -186,20 +174,6 @@ export const dict = {
 				},
 			],
 		},
-		rseCommitments: {
-			inclusion: {
-				title: 'Inclusion',
-				desc: 'Nous travaillons notamment avec Le Trèfle, restaurant d’entreprise qui favorise l’emploi de personnes en situation de handicap mental.',
-			},
-			waste: {
-				title: 'Moins de déchets',
-				desc: 'Nous privilégions les solutions réutilisables et limitons les emballages et le plastique à usage unique à chaque étape de l’événement.',
-			},
-			partners: {
-				title: 'Partenaires engagés',
-				desc: 'Nous privilégions les partenaires locaux, les circuits courts et les produits et menus de saison.',
-			},
-		},
 		infos: {
 			capacite: {
 				h: 'CAPACITÉ',
@@ -226,7 +200,6 @@ export const dict = {
 		contact: {
 			title: 'Parlons de votre événement',
 			desc: "Un interlocuteur unique vous accompagne de la première prise de contact jusqu'au jour J.",
-			metro: 'Métro Vaugirard (L12, 3 min) · Pasteur (L6, 7 min)',
 			gare: 'Gare Montparnasse à 15 min à pied',
 		},
 		form: {
@@ -508,10 +481,6 @@ export const dict = {
 			},
 		],
 		heroCta: 'Discover the venue',
-		intro: {
-			p1: 'Ora Events designs and operates venues dedicated to corporate events, combining operational rigor, elegance and reliability.',
-			p2: 'From first contact to the day of your event, a single point of contact supports you throughout.',
-		},
 		presentation: {
 			title: 'Your event, in a venue that adapts to you',
 			paragraphs: [
@@ -534,7 +503,6 @@ export const dict = {
 		lieuxIntroTitle: 'Two spaces, endless possibilities',
 		lieuxIntro:
 			'At Carré Vaugirard, two complementary spaces make it possible to create tailor-made events, from intimate meetings for 10 people to professional events welcoming up to 400 guests.',
-		lieuxDetail: 'Learn more',
 		lieux: [
 			{
 				nom: 'La Colline',
@@ -573,7 +541,6 @@ export const dict = {
 		contact: {
 			title: "Let's talk about your event",
 			desc: 'A single point of contact supports you from first contact to the day of your event.',
-			metro: 'Vaugirard metro (L12, 3 min) · Pasteur (L6, 7 min)',
 			gare: '15 min walk from Gare Montparnasse',
 		},
 		form: {
@@ -741,12 +708,6 @@ export const dict = {
 				},
 			],
 		},
-		rseTtile: 'Our CSR commitments',
-		rseIntro:
-			'At Le Carré Vaugirard, we believe an event can be elegant, welcoming and responsible at the same time.',
-		rseIntro2:
-			'Our CSR approach has been assessed by FairScore at A- level. This recognition reflects the commitments we put into practice every day, from our choice of partners to resource management and the way we design each event.',
-		rseDetail: 'Discover our commitments',
 		galerie: {
 			eyebrow: 'Gallery',
 			title: 'Our spaces in pictures',
@@ -792,20 +753,6 @@ export const dict = {
 					desc: 'On-site supervision to ensure your event runs smoothly.',
 				},
 			],
-		},
-		rseCommitments: {
-			inclusion: {
-				title: 'Inclusion',
-				desc: 'We work with Le Trèfle, a company restaurant that promotes employment for people with intellectual disabilities.',
-			},
-			waste: {
-				title: 'Waste reduction',
-				desc: 'We favour reusable solutions and limit packaging and single-use plastic throughout the event process.',
-			},
-			partners: {
-				title: 'Committed partners',
-				desc: 'We favour local partners, short supply chains and seasonal products and menus.',
-			},
 		},
 		rsePage: {
 			badge: 'FairScore A-',
