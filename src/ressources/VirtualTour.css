@@ -1,0 +1,193 @@
+.vt {
+    padding: 4rem 1.5rem 6rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    scroll-margin-top: 5rem;
+}
+@media (min-width: 768px) {
+    .vt { padding: 4rem 3rem 6rem; }
+}
+
+.nos-espaces-virtual-tour {
+    text-align: center;
+}
+
+/* Badge avec point qui pulse */
+.vt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #C47B3A;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(196, 123, 58, 0.4);
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+}
+.vt-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #C47B3A;
+    animation: vtLive 1.8s infinite;
+}
+@keyframes vtLive {
+    0%   { box-shadow: 0 0 0 0 rgba(196, 123, 58, 0.6); }
+    70%  { box-shadow: 0 0 0 8px rgba(196, 123, 58, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(196, 123, 58, 0); }
+}
+
+.vt-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+}
+.vt-text {
+    max-width: 36rem;
+    margin: 0 auto 0.5rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #4b5563;
+}
+.dark .vt-text { color: #B7B7B7; }
+.vt-text--sub { font-size: 0.92rem; color: #6b7280; }
+.dark .vt-text--sub { color: #8a8a8a; }
+
+/* Cadre de la visite */
+.vt-frame {
+    position: relative;
+    margin: 2.5rem auto 0;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #15140f;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s;
+}
+.vt-frame:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 40px 70px -30px rgba(196, 123, 58, 0.45);
+}
+.vt-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Placeholder tant que le lien n'est pas renseigné */
+.vt-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: #9ca3af;
+    font-size: 0.9rem;
+    background:
+            radial-gradient(circle at 50% 40%, rgba(196, 123, 58, 0.18), transparent 60%),
+            #15140f;
+}
+.vt-orbit {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #C47B3A;
+}
+.vt-orbit::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 1px dashed rgba(196, 123, 58, 0.5);
+    animation: vtSpin 12s linear infinite;
+}
+@keyframes vtSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Ligne de scan qui balaie le cadre */
+.vt-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    top: 0;
+    background: linear-gradient(90deg, transparent, #C47B3A, transparent);
+    box-shadow: 0 0 18px 4px rgba(196, 123, 58, 0.45);
+    pointer-events: none;
+    animation: vtScan 4s ease-in-out infinite;
+}
+@keyframes vtScan {
+    0%   { top: 0; opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* Entrée en cascade des éléments, déclenchée par reveal--in du parent */
+.reveal--in .vt-item {
+    animation: vtUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--i) * 140ms + 150ms);
+}
+@keyframes vtUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Bouton d'ouverture */
+.vt-actions { margin-top: 2rem; }
+.vt-cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    background: #C47B3A;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.vt-cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+}
+.vt-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -10px rgba(196, 123, 58, 0.7);
+}
+.vt-cta:hover::after {
+    animation: vtShine 0.9s ease;
+}
+@keyframes vtShine {
+    to { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vt-live,
+    .vt-scan,
+    .vt-orbit::before,
+    .reveal--in .vt-item,
+    .vt-cta:hover::after { animation: none; }
+    .vt-item { opacity: 1; transform: none; }
+    .vt-frame,
+    .vt-cta { transition: none; }
+}
