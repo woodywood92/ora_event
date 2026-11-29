@@ -9,11 +9,11 @@ const TRAVEL = 6000; // durée du trajet de la rame (ms), le reste est une pause
 
 // Ligne 12 : ordre autour du Carré (à vérifier sur le plan officiel)
 const LINE12 = [
-	{ name: 'Montparnasse - Bienvenüe' },
-	{ name: 'Falguière' },
 	{ name: 'Pasteur' },
 	{ name: 'Volontaires' },
 	{ name: 'Vaugirard', home: true },
+	{ name: 'Convention' },
+	{ name: 'Porte de Versailles' },
 ];
 
 // Ligne 6 : ordre autour de Pasteur (à vérifier sur le plan officiel)

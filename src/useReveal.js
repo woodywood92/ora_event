@@ -25,7 +25,7 @@ export function useReveal() {
 }
 
 // Anime un nombre de 0 jusqu'à `target` quand l'élément devient visible
-export function useCountUp(target, duration = 1200) {
+export function useCountUp(target, duration = 600) {
   const ref = useRef(null);
   const [value, setValue] = useState(0);
 

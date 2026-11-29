@@ -107,7 +107,7 @@ export const dict = {
 			m2: "d'espaces modulables",
 			pers: 'pers.',
 			cap: 'capacité maximale',
-			metro: '3 min du métro',
+			metro: 'Métro Vaugirard / Pasteur',
 		},
 		lieuxIntroTitle: 'Deux espaces, une infinité de possibilités',
 		lieuxIntro:
@@ -119,7 +119,7 @@ export const dict = {
 		lieux: [
 			{
 				nom: 'La Colline',
-				tag: "Jusqu'à 1200 pers.",
+				tag: "Jusqu'à 600 pers.",
 				desc: "L'espace principal, pour les conférences, conventions et formats plénières.",
 			},
 			{
@@ -494,7 +494,7 @@ export const dict = {
 			m2: 'of modular space',
 			pers: 'guests',
 			cap: 'maximum capacity',
-			metro: '3 min from the metro',
+			metro: 'Metro Vaugirard / Pasteur',
 		},
 		lieuxTitle: 'Our places',
 		lieuxAddress: '255 rue de Vaugirard · 75015 Paris',
@@ -506,7 +506,7 @@ export const dict = {
 		lieux: [
 			{
 				nom: 'La Colline',
-				tag: 'Up to 1200 guests',
+				tag: 'Up to 600 guests',
 				desc: 'The main venue, for conferences, conventions and plenary formats.',
 			},
 			{

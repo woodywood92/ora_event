@@ -22,8 +22,9 @@ import {
 	ChefHat,
 	BellRing,
 	Clock,
-	Plane,
+	Landmark, Building
 } from 'lucide-react';
+import VisitButton from "../components/VisitButton";
 
 import collineImg from '../ressources/images/Amphi/amphi_full.webp';
 import satelliteImg from '../ressources/images/Auditorium/auditorium_face.webp';
@@ -35,7 +36,7 @@ import patioImg from '../ressources/images/Jardin/jardin_exterieur.webp';
 import {useReveal} from "../useReveal.js";
 
 const ACCOMP_IMG = [foyerImg, loungeImg, rooftopImg, restoImg, patioImg];
-const SERVICE_ICONS = [Compass, Building2, Workflow, FileText, Sparkles, ChefHat, BellRing, Clock];
+const SERVICE_ICONS = [Compass, Building, Workflow, FileText, Sparkles, ChefHat, BellRing, Clock];
 // Index des engagements affichés sur l'accueil, dans l'ordre voulu (HQE, partenaires, déchets)
 const HOME_PILLARS = [0, 1, 2];
 const ACCUEIL_IMG = [PHOTOS.facade_accueil, PHOTOS.colline_lustre, PHOTOS.salle_de_reunion_accueil];
@@ -68,6 +69,7 @@ export default function Accueil() {
 			<QuoteBand t={t} />
 			<Cta t={t} />
 			<BackToTop />
+			<VisitButton />
 		</div>
 	);
 }
@@ -293,9 +295,14 @@ function useProgress(ref) {
 }
 
 // Courbe de trajectoire (quadratique) en coordonnées 0-100
+/*const P0 = [-5, 60];
+const P1 = [40, 0];
+const P2 = [105, 40];*/
 const P0 = [-5, 60];
 const P1 = [40, 0];
 const P2 = [105, 40];
+const PATH_D = `M ${P0[0]} ${P0[1]} Q ${P1[0]} ${P1[1]} ${P2[0]} ${P2[1]}`;
+
 
 function bezier(t) {
 	const a = (1 - t) ** 2;
@@ -315,15 +322,12 @@ function tangent(t) {
 
 function FlightPath({ progress: p }) {
 	const pos = bezier(p);
-	// +45 : l'icône Plane pointe vers le haut-droite. Si elle pointe dans le mauvais sens, mets 0.
-	const angle = tangent(p) + 45;
-	// L'avion apparaît et disparaît en douceur aux extrémités
 	const fade = Math.min(1, p * 6) * Math.min(1, (1 - p) * 6);
 
 	return (
 		<>
 			<svg className="svc-trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-				<path pathLength="1" d="M -5 60 Q 40 0 105 40" style={{ strokeDashoffset: 1 - p }} />
+				<path pathLength="1" d={PATH_D} style={{ strokeDashoffset: 1 - p }} />
 			</svg>
 			<span
 				className="svc-plane"
@@ -331,15 +335,13 @@ function FlightPath({ progress: p }) {
 					left: `${pos.x}%`,
 					top: `${pos.y}%`,
 					opacity: fade,
-					transform: `translate(-50%, -50%) rotate(${angle}deg)`,
 				}}
 			>
-				<Plane size={40} strokeWidth={1.6} />
+				<Building2 size={40} strokeWidth={1.6} />
 			</span>
 		</>
 	);
 }
-
 function Services({ t }) {
 	const ref = useRef(null);
 	const SPEED = 1.15; // 1 = vitesse normale, 1.15 = environ 15 % plus rapide

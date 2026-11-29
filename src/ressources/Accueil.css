@@ -569,13 +569,19 @@
 }
 
 .accomp {
-	padding: 6rem 1.5rem;
+	padding-top: 6rem;
+	padding-right: 1.5rem;
+	/*padding-bottom: 6rem;*/
+	padding-left: 1.5rem;
 	max-width: 80rem;
 	margin: 0 auto;
 }
 @media (min-width: 768px) {
 	.accomp {
-		padding: 6rem 2.5rem;
+		padding-top: 6rem;
+		padding-right: 2.5rem;
+		/*padding-bottom: 6rem;*/
+		padding-left: 2.5rem;
 	}
 }
 .accomp__eyebrow {
@@ -1059,4 +1065,38 @@
 	.svc-plane {
 		display: none;
 	}
+}
+
+.svc-stage {
+	position: relative;
+}
+
+.svc-trail {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 0;
+}
+.svc-trail path {
+	fill: none;
+	stroke: rgba(255, 255, 255, 0.45);
+	stroke-width: 2;
+	stroke-dasharray: 1;
+	stroke-linecap: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.svc-plane {
+	position: absolute;
+	z-index: 0;
+	color: #fff;
+	pointer-events: none;
+	transform: translate(-50%, -50%);
+	filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.svc-trail { display: none; }
 }

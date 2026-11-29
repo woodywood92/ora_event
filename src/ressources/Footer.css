@@ -6,9 +6,42 @@
   color: #6b7280;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 .dark .footer {
   color: #6b6b6b;
   border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Instagram + année, côte à côte sur une même ligne */
+.footer__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: inherit;
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+}
+.dark .footer__social {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.footer__social:hover {
+  color: #fff;
+  background: #C47B3A;
+  border-color: #C47B3A;
+}
+.footer__social:focus-visible {
+  outline: 2px solid #C47B3A;
+  outline-offset: 3px;
 }

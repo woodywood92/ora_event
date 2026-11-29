@@ -19,7 +19,7 @@ export function StatsParallax({ t }) {
 		},
 		{
 			Icon: Users,
-			value: <Count to={1200} suffix={` ${t.stats.pers}`} />,
+			value: <Count to={600} suffix={` ${t.stats.pers}`} />,
 			label: t.stats.cap,
 			dir: 1,
 		},

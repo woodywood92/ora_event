@@ -85,3 +85,65 @@
 		transition: none;
 	}
 }
+
+/* Bouton « Visite 3D » : au-dessus du bouton retour en haut */
+.btt.btt--visit {
+	bottom: 84px;
+	width: auto;
+	height: 46px;
+	padding: 0 14px 0 12px;
+	gap: 8px;
+	border-radius: 999px;
+	color: #15140f;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.dark .btt.btt--visit { color: #ededed; }
+@media (min-width: 768px) {
+	.btt.btt--visit { bottom: 92px; height: 50px; }
+}
+.btt.btt--visit:hover { color: #fff; }
+
+/* Anneau qui pulse autour du bouton */
+.btt-visit__pulse {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	border: 1px solid #C47B3A;
+	pointer-events: none;
+	animation: vtPulseBtn 2.4s ease-out infinite;
+}
+@keyframes vtPulseBtn {
+	0%   { transform: scale(1); opacity: 0.8; }
+	100% { transform: scale(1.25); opacity: 0; }
+}
+
+/* Libellé qui s'ouvre au survol */
+.btt-visit__label {
+	max-width: 0;
+	overflow: hidden;
+	opacity: 0;
+	font-family: 'Space Grotesk', sans-serif;
+	font-size: 0.8rem;
+	font-weight: 600;
+	transition: max-width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
+}
+.btt.btt--visit:hover .btt-visit__label,
+.btt.btt--visit:focus-visible .btt-visit__label {
+	max-width: 120px;
+	opacity: 1;
+}
+
+/* Icône qui tourne légèrement au survol */
+.btt-visit svg,
+.btt.btt--visit svg {
+	transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btt.btt--visit:hover svg {
+	transform: rotate(-12deg) scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btt-visit__pulse,
+	.btt.btt--visit svg { animation: none; transition: none; }
+}
